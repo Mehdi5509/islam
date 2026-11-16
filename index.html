@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Islam</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -198,7 +197,7 @@ mark{background:var(--lapis-soft);color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:380px){.sections{grid-template-columns:1fr}}
 /* Qibla */
 .needle{transform-origin:100px 100px;transform:rotate(var(--deg))}
-@media (prefers-reduced-motion:no-preference){.needle.spin{animation:needle 1.4s cubic-bezier(.16,1,.3,1)}@keyframes needle{from{transform:rotate(calc(var(--deg) - 200deg))}to{transform:rotate(var(--deg))}}}
+@media (prefers-reduced-motion:no-preference){.needle{transition:transform .25s cubic-bezier(.16,1,.3,1)}.needle.spin{animation:needle 1.4s cubic-bezier(.16,1,.3,1)}@keyframes needle{from{transform:rotate(calc(var(--deg) - 200deg))}to{transform:rotate(var(--deg))}}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}}
 /* Blocs de l'accueil */
 .blocks{display:flex;flex-direction:column;gap:14px}
 .blk{position:relative;overflow:hidden;border-radius:24px;padding:18px;color:var(--on-b);display:flex;flex-direction:column;gap:12px;isolation:isolate;border:0;text-align:left;width:100%;font:inherit}
@@ -2786,6 +2785,7 @@ function route(){
   show(R[h]?h:"accueil",fn(),TITLES[h]||TITLES.accueil);
 }
 function show(key,html,title){
+  if(key!=="qibla"&&qiblaGeoId!==null){qiblaStopGeo(true)}
   const depth=["accueil","apprendre","sourates","quiz","favoris","recherche"].includes(key)&&!/-/.test(location.hash)?0:(/-\d|-[a-z]/.test(location.hash)?2:1);
   const anim=window.__depth==null?"v-tab":depth>window.__depth?"v-fwd":depth<window.__depth?"v-back":"v-tab";window.__depth=depth;
   view.innerHTML=html;view.classList.remove("view","v-fwd","v-back","v-tab");void view.offsetWidth;view.classList.add("view",anim);
@@ -2798,7 +2798,9 @@ function show(key,html,title){
   if(key==="recherche"){const i=$("#q");if(i){i.focus();i.addEventListener("input",()=>doSearch(i.value))}}
   if(key==="quiz")quizBind();
   {const bl=view.querySelector(".blocks");if(bl){if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){bl.classList.add("seen");io.disconnect()}},{threshold:.12});io.observe(bl);setTimeout(()=>{if(!bl.classList.contains("seen")&&bl.getBoundingClientRect().top<innerHeight)bl.classList.add("seen")},400)}else bl.classList.add("seen")}}
-  if(key==="qibla"){const i=$("#qq");if(i)i.addEventListener("input",()=>{qiblaQ=i.value;$("#qlist").innerHTML=qiblaList()});const n=view.querySelector(".needle");if(n){n.classList.remove("spin");void n.getBoundingClientRect();requestAnimationFrame(()=>n.classList.add("spin"))}}
+  if(key==="qibla"){const i=$("#qq");if(i)i.addEventListener("input",()=>{qiblaQ=i.value;$("#qlist").innerHTML=qiblaList()});const n=view.querySelector(".needle");if(n){n.classList.remove("spin");void n.getBoundingClientRect();if(qiblaHeading==null)requestAnimationFrame(()=>n.classList.add("spin"))}
+    if(S.qibla&&S.qibla.live&&qiblaGeoId===null)qiblaStartGeo({silent:true});
+    if(qiblaHeading!=null)qiblaUpdateCompass();}
   if(key==="sourates"&&location.hash==="#sourates"){const i=$("#sq");if(i)i.addEventListener("input",()=>{surahQ=i.value;$("#slist").innerHTML=surahListHTML()})}
   if(key==="kahf"){const k=$("#kv");if(k)k.addEventListener("change",()=>{S.kahf.verse=Math.max(0,Math.min(110,parseInt(k.value)||0));save();route()})}
 }
@@ -3077,6 +3079,87 @@ function qiblaOf(lat,lon){
 const DIRS=["nord","nord-est","est","sud-est","sud","sud-ouest","ouest","nord-ouest"];
 const dirName=d=>DIRS[Math.round(d/45)%8];
 let qiblaQ="";
+/* Géolocalisation en direct + boussole */
+let qiblaGeoId=null, qiblaHeading=null, qiblaOrientHandler=null, qiblaOrientReady=false;
+function qiblaUpdateCompass(){
+  const n=document.querySelector(".needle");if(!n||!S.qibla)return;
+  const r=qiblaOf(S.qibla.lat,S.qibla.lon);
+  const rot=qiblaHeading==null?r.deg:((r.deg-qiblaHeading+360)%360);
+  n.style.setProperty("--deg",rot+"deg");
+  n.classList.remove("spin");
+  n.style.transform="rotate("+rot+"deg)";
+  if(qiblaHeading!=null){
+    const diff=Math.abs(((rot+180)%360)-180);
+    const arr=document.getElementById("q-arrow");
+    if(arr)arr.innerHTML = diff<8
+      ? "<b style=\"color:var(--ok)\">✓ Tu es face à la Qibla</b>"
+      : "Tourne <b>"+(rot<180?"à droite":"à gauche")+"</b> de "+Math.round(rot<180?rot:360-rot)+"°";
+  }
+}
+function qiblaStartGeo(opts){
+  opts=opts||{};
+  if(!navigator.geolocation){toast("La géolocalisation n'est pas disponible sur cet appareil");return}
+  if(qiblaGeoId!==null)return;
+  if(opts.silent!==true)toast("Localisation en cours…");
+  qiblaGeoId=navigator.geolocation.watchPosition(
+    function(pos){
+      const la=pos.coords.latitude, lo=pos.coords.longitude;
+      const prev=S.qibla;
+      const moved=!prev||!prev.live||Math.abs((prev.lat||0)-la)>0.001||Math.abs((prev.lon||0)-lo)>0.001;
+      S.qibla={n:"Ma position",lat:la,lon:lo,live:true,acc:Math.round(pos.coords.accuracy||0),ts:Date.now()};
+      save();
+      if(location.hash==="#qibla"){
+        if(moved){route()} else {
+          const accEl=document.getElementById("q-acc");if(accEl)accEl.textContent="Précision : ±"+S.qibla.acc+" m";
+          qiblaUpdateCompass();
+        }
+      }
+    },
+    function(err){
+      if(S.qibla&&S.qibla.live){S.qibla.live=false;save()}
+      toast(err.code===1?"Localisation refusée. Autorise-la dans les Réglages de ton téléphone.":"Localisation impossible pour le moment");
+      qiblaGeoId=null;
+      if(location.hash==="#qibla")route();
+    },
+    {enableHighAccuracy:true,timeout:20000,maximumAge:5000}
+  );
+}
+function qiblaStopGeo(keepFlag){
+  if(qiblaGeoId!==null){try{navigator.geolocation.clearWatch(qiblaGeoId)}catch(e){}qiblaGeoId=null}
+  if(qiblaOrientHandler){
+    try{window.removeEventListener("deviceorientation",qiblaOrientHandler,true)}catch(e){}
+    try{window.removeEventListener("deviceorientationabsolute",qiblaOrientHandler,true)}catch(e){}
+    qiblaOrientHandler=null;qiblaOrientReady=false;qiblaHeading=null;
+  }
+  if(!keepFlag&&S.qibla&&S.qibla.live){S.qibla.live=false;save()}
+}
+async function qiblaStartCompass(){
+  if(qiblaOrientHandler)return;
+  const DO=window.DeviceOrientationEvent;
+  if(DO && typeof DO.requestPermission==="function"){
+    try{
+      const r=await DO.requestPermission();
+      if(r!=="granted"){toast("Boussole refusée. Tu peux l'autoriser plus tard.");return}
+    }catch(e){toast("Boussole non disponible sur cet appareil");return}
+  }
+  qiblaOrientHandler=function(e){
+    let h=null;
+    if(typeof e.webkitCompassHeading==="number"){h=e.webkitCompassHeading}
+    else if(e.absolute===true && typeof e.alpha==="number"){h=(360-e.alpha+360)%360}
+    else if(typeof e.alpha==="number" && qiblaHeading==null){h=(360-e.alpha+360)%360}
+    else if(typeof e.alpha==="number"){h=(360-e.alpha+360)%360}
+    if(h==null)return;
+    qiblaOrientReady=true;
+    qiblaHeading=h;
+    qiblaUpdateCompass();
+  };
+  try{window.addEventListener("deviceorientationabsolute",qiblaOrientHandler,true)}catch(e){}
+  try{window.addEventListener("deviceorientation",qiblaOrientHandler,true)}catch(e){}
+  setTimeout(function(){
+    if(!qiblaOrientReady){toast("Boussole non détectée sur ce navigateur");if(qiblaOrientHandler){window.removeEventListener("deviceorientation",qiblaOrientHandler,true);window.removeEventListener("deviceorientationabsolute",qiblaOrientHandler,true);qiblaOrientHandler=null}}
+  },2500);
+  toast("Boussole activée");
+}
 function qiblaList(){
   const q=norm(qiblaQ.trim());
   const rows=CITIES.filter(c=>!q||norm(c[0]+" "+c[1]).includes(q)).slice(0,q?40:12);
@@ -3100,22 +3183,41 @@ function compassSVG(deg){
 }
 function renderQibla(){
   const c=S.qibla;const r=c?qiblaOf(c.lat,c.lon):null;
+  const live=c&&c.live===true;
+  const compassOn=qiblaOrientHandler!=null && qiblaOrientReady;
+  const liveCard = live
+    ? `<section class="panel" style="background:var(--teal-soft);border-color:var(--teal);gap:8px">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="eyebrow" style="color:var(--teal)"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px;animation:pulse 1.6s ease-in-out infinite"></span>Position en direct</span>
+          <button class="btn" id="q-stop" style="padding:4px 10px;font-size:.85rem">Désactiver</button>
+        </div>
+        <p class="small" id="q-acc" style="margin:0">Précision : ±${c.acc||"?"} m · mise à jour automatique dès que tu bouges</p>
+        ${compassOn?`<p class="small" id="q-arrow" style="margin:0"><b>Tiens le téléphone à plat</b> et tourne-toi : la flèche suit la Qibla.</p>`
+        :`<div><button class="btn primary" id="q-compass" style="justify-content:center;width:100%">🧭 Activer la boussole (aiguille en direct)</button></div>
+          <p class="small muted" style="margin:0">Autorise la boussole pour que l'aiguille pointe automatiquement vers La Mecque quand tu tournes le téléphone.</p>`}
+      </section>`
+    : `<section class="panel" style="gap:10px">
+        <div><button class="btn primary" id="q-geo" style="justify-content:center;width:100%;padding:14px">📍 Utiliser ma position en direct</button></div>
+        <p class="small muted" style="margin:0">Ta position reste sur ton téléphone. Elle sert uniquement à calculer la direction de La Mecque, en continu.</p>
+      </section>`;
   return `<div><span class="eyebrow">القبلة · al-Qibla</span><h1>Direction de la prière</h1>
   <p class="muted" style="margin-top:6px">La Qibla est la direction de la Ka'ba, à La Mecque, vers laquelle on se tourne pour prier : « Tourne ton visage vers la Mosquée sacrée ; où que vous soyez, tournez-y vos visages » (2:144).</p></div>
+  ${liveCard}
   ${r?`<section class="panel" style="align-items:center;text-align:center;gap:10px">
-    <span class="eyebrow">Depuis ${esc(c.n)}</span>
+    <span class="eyebrow">${live?"Depuis ta position":"Depuis "+esc(c.n)}</span>
     ${compassSVG(r.deg)}
     <span class="score" style="font-size:2.6rem">${Math.round(r.deg)}°</span>
     <p class="fr" style="margin:0">vers le <b>${dirName(r.deg)}</b>, à ${Math.round(r.km).toLocaleString("fr-FR")} km de La Mecque</p>
   </section>
   <section class="lesson"><span class="eyebrow">Comment t'orienter</span>
-    <ol class="les" style="padding-left:1.3em"><li>Ouvre l'app <b>Boussole</b> de ton iPhone (cherche « Boussole » en glissant vers le bas sur l'écran d'accueil).</li>
+    ${compassOn?`<p>Tiens le téléphone bien <b>à plat</b> (écran vers le ciel) et tourne-toi sur place. L'aiguille dorée pointe vers La Mecque en temps réel. Quand elle est en haut, tu es face à la Qibla.</p>`
+    :`<ol class="les" style="padding-left:1.3em"><li>Ouvre l'app <b>Boussole</b> de ton iPhone (cherche « Boussole » en glissant vers le bas sur l'écran d'accueil).</li>
     <li>Tiens le téléphone à plat, loin d'objets métalliques.</li>
-    <li>Tourne-toi jusqu'à lire <b>${Math.round(r.deg)}°</b> en haut de la boussole : tu es face à la Qibla.</li></ol>
-    <p class="small" style="margin-top:6px">Une petite erreur de direction n'annule pas la prière : l'important est de se tourner vers la direction de La Mecque au mieux de ses moyens.</p>
-  </section>`:`<section class="panel"><p><b>Choisis ta ville</b> pour connaître la direction exacte.</p></section>`}
+    <li>Tourne-toi jusqu'à lire <b>${Math.round(r.deg)}°</b> en haut de la boussole : tu es face à la Qibla.</li></ol>`}
+    <p class="small" style="margin-top:6px">Une petite erreur de direction n'annule pas la prière : l'important est de se tourner vers La Mecque au mieux de ses moyens.</p>
+  </section>`:(live?"":`<section class="panel"><p><b>Active ta position</b> ou choisis une ville pour connaître la direction exacte.</p></section>`)}
   <section class="panel">
-    <h3>${c?"Changer de ville":"Ta ville"}</h3>
+    <h3>${live?"Ou choisir une ville":c?"Changer de ville":"Choisir une ville"}</h3>
     <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="qq" type="search" value="${esc(qiblaQ)}" placeholder="Paris, Lyon, Alger, Casablanca…" autocomplete="off" aria-label="Chercher une ville"></div>
     <div id="qlist">${qiblaList()}</div>
     <details class="acc" style="margin-top:4px"><summary><span>Ma ville n'est pas dans la liste</span></summary>
@@ -3292,7 +3394,7 @@ document.addEventListener("pointerdown",e=>{
 },{passive:true});
 document.addEventListener("pointerdown",e=>{
   const t=e.target.closest&&e.target.closest("button,a,summary,input,label");
-  if(!t){sfx("soft");return}
+  if(!t)return;
   sfx(t.dataset.opt!=null||t.id==="snd"?"none":t.dataset.count!=null?"count":(t.dataset.fav||t.dataset.learn||t.id==="kdone")?"fav":t.dataset.tab?"nav":"tap");
 },{passive:true});
 document.addEventListener("click",e=>{
@@ -3317,10 +3419,13 @@ document.addEventListener("click",e=>{
   if(t.id==="rquiz"){const r=quizJActif();if(!r)return route();quizJAt=r.at;
     quizCat="Quiz du jour";Q={qs:r.quiz.filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length>1&&q.a>=0&&q.a<q.o.length).map(q=>({c:q.c||"Quiz du jour",q:q.q,o:q.o,a:q.a,e:q.e||"",order:shuffle(q.o.map((_,i)=>i))})),i:0,score:0,ans:null,wrong:[]};
     if(!Q.qs.length){Q=null;return}return go("quiz")}
-  if(t.dataset.city){const c=CITIES.find(x=>x[0]===t.dataset.city);if(c){S.qibla={n:c[0],lat:c[2],lon:c[3]};qiblaQ="";save();window.scrollTo(0,0);route()}return}
+  if(t.dataset.city){const c=CITIES.find(x=>x[0]===t.dataset.city);if(c){qiblaStopGeo();S.qibla={n:c[0],lat:c[2],lon:c[3]};qiblaQ="";save();window.scrollTo(0,0);route()}return}
   if(t.id==="qset"){const la=parseFloat(String($("#qlat").value).replace(",",".")),lo=parseFloat(String($("#qlon").value).replace(",","."));
     if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)){toast("Coordonnées invalides : latitude entre -90 et 90, longitude entre -180 et 180");return}
-    S.qibla={n:"Ma position ("+la.toFixed(2)+", "+lo.toFixed(2)+")",lat:la,lon:lo};save();window.scrollTo(0,0);return route()}
+    qiblaStopGeo();S.qibla={n:"Ma position ("+la.toFixed(2)+", "+lo.toFixed(2)+")",lat:la,lon:lo};save();window.scrollTo(0,0);return route()}
+  if(t.id==="q-geo"){qiblaStartGeo();return}
+  if(t.id==="q-stop"){qiblaStopGeo();S.qibla=null;save();return route()}
+  if(t.id==="q-compass"){qiblaStartCompass();return}
   if(t.id==="hide-install"){S.hideInstall=true;save();return route()}
   if(t.id==="kdone"){const f=kahfFriday();if(!f)return;const i=S.kahf.fridays.indexOf(f);if(i<0){S.kahf.fridays.push(f);S.kahf.verse=110;toast("Qu'Allah l'accepte de toi")}else S.kahf.fridays.splice(i,1);save();return route()}
   if(t.id==="reset"){if(t.dataset.armed){S.read={};S.quiz={};S.counts={};save();toast("Progression remise à zéro");return route()}
@@ -3340,5 +3445,3 @@ route();
   h.addEventListener("pointerdown",close);setTimeout(close,2600);})();
 })();
 </script>
-
-</body></html>
