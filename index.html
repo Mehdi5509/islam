@@ -1,3 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E151E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script src="config.js"></script>
+<style>html,body{margin:0;padding:0}</style></head><body>
 <title>Islam</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -840,6 +849,7 @@ parts:[
 lesson:"Les savants remarquent que les quatre histoires correspondent à quatre épreuves : la foi (la Caverne), la richesse (les deux jardins), la science (Moussa et al-Khadir) et le pouvoir (Dhoul-Qarnayn). Ce sont les épreuves par lesquelles le Dajjal tentera les gens, d'où la protection liée à cette sourate. Les remèdes cités dans la sourate : la bonne compagnie (v. 28), le rappel de l'au-delà (v. 45-49), l'humilité dans la science (v. 66-70) et la sincérité (v. 110)."
 };
 
+
 // Les 114 sourates. Nombre de versets : lecture de Hafs ('ad koufi). Lieu de révélation : selon le Mushaf de Médine.
 // [numéro, nom arabe, translittération, sens, versets, "M" (mecquoise) / "D" (médinoise), explication, points clés, vertu authentique]
 const SURAHS=[
@@ -871,7 +881,7 @@ const SURAHS=[
 [26,"الشعراء","Ach-Chou'ara'","Les Poètes",227,"M","Elle console le Prophète ﷺ en racontant sept prophètes face à leurs peuples : Moussa, Ibrahim, Nouh, Houd, Salih, Lout et Chou'ayb. Chaque histoire se termine par le même refrain : « Il y a là un signe, mais la plupart d'entre eux ne croient pas. » Elle distingue le Coran de la poésie.",["Moussa face à Pharaon et la mer (v. 10-68)","« Avertis les plus proches de ta famille » (v. 214)","Les poètes errent dans chaque vallée (v. 224-227)"],""],
 [27,"النمل","An-Naml","Les Fourmis",93,"M","Elle raconte l'histoire de Soulayman, qui comprenait le langage des animaux : la fourmi qui avertit les siennes, la huppe qui découvre la reine de Saba', et la soumission de la reine à Allah. Elle évoque aussi Moussa, Salih et Lout, et présente les preuves de l'unicité d'Allah par une série de questions.",["La fourmi de Soulayman (v. 18-19)","La reine de Saba' et son trône (v. 22-44)","« Qui répond à l'angoissé quand il L'invoque ? » (v. 62)"],""],
 [28,"القصص","Al-Qasas","Le Récit",88,"M","Elle raconte en détail la vie de Moussa : sa naissance sous Pharaon, son enfance au palais, sa fuite à Madyan, son mariage, puis sa mission. Elle se termine par l'histoire de Qaroun, englouti avec ses trésors à cause de son orgueil.",["La mère de Moussa le confie au fleuve (v. 7-13)","« Seigneur, j'ai grand besoin du bien que Tu feras descendre vers moi » (v. 24)","Qaroun et son orgueil (v. 76-82)"],""],
-[29,"العنكبوت","Al-'Ankabout","L'Araignée",69,"M","Elle explique que la foi est toujours éprouvée, raconte Nouh, Ibrahim, Lout et Chou'ayb, et compare ceux qui prennent des protecteurs en dehors d'Allah à l'araignée qui se fabrique une maison, la plus fragile de toutes.",["« Les gens pensent-ils qu'on les laissera dire « nous croyons » sans les éprouver ? » (v. 2)","La maison de l'araignée (v. 41)","« La prière préserve de la turpitude et du blâmable » (v. 45)"],""],
+[29,"العنكبوت","Al-'Ankabout","L'Araignée",69,"M","Elle explique que la foi est toujours éprouvée, raconte Nouh, Ibrahim, Lout et Chou'ayb, et compare ceux qui prennent des protecteurs en dehors d'Allah à l'araignée qui se fabrique une maison, la plus fragile de toutes.",["« Les gens pensent-ils qu'on les laissera dire ‹ nous croyons › sans les éprouver ? » (v. 2)","La maison de l'araignée (v. 41)","« La prière préserve de la turpitude et du blâmable » (v. 45)"],""],
 [30,"الروم","Ar-Roum","Les Romains",60,"M","Elle commence par une prophétie : les Romains, vaincus par les Perses, les vaincraient en quelques années, ce qui se réalisa. Elle présente ensuite les signes d'Allah dans la création : le mariage et l'amour entre époux, la diversité des langues et des couleurs, le sommeil, la pluie. Elle parle aussi de la fitra, la nature saine de l'homme.",["La victoire annoncée des Romains (v. 2-4)","Les signes d'Allah : l'amour entre époux (v. 21)","La fitra, la nature originelle (v. 30)"],""],
 [31,"لقمان","Louqman","Louqman",34,"M","Elle tire son nom de Louqman le Sage et rapporte ses conseils à son fils : ne rien associer à Allah, être bon envers ses parents, savoir qu'Allah voit tout, accomplir la prière, ordonner le bien, être patient, ne pas être arrogant et parler avec modération.",["Les conseils de Louqman à son fils (v. 13-19)","Le chirk est une injustice énorme (v. 13)","Les cinq clés de l'invisible (v. 34)"],""],
 [32,"السجدة","As-Sajda","La Prosternation",30,"M","Elle affirme la vérité du Coran, décrit la création en six jours et les étapes de la création de l'homme, puis décrit les croyants qui se prosternent et quittent leur lit la nuit pour invoquer leur Seigneur. Elle contient une prosternation de récitation.",["Les croyants se prosternent humblement (v. 15)","Ils quittent leur lit pour invoquer Allah (v. 16-17)"],"Le Prophète ﷺ la récitait à la prière de l'aube du vendredi, avec al-Insan (Bukhari 891)."],
@@ -1143,15 +1153,80 @@ const QUIZ_E=[
 ];
 QUIZ.forEach((q,i)=>{if(QUIZ_E[i])q.e=QUIZ_E[i]});
 
-// Villes pour le calcul de la Qibla : [nom, pays, latitude, longitude]
-const CITIES=[
-["Paris","France",48.8566,2.3522],["Marseille","France",43.2965,5.3698],["Lyon","France",45.764,4.8357],["Toulouse","France",43.6047,1.4442],["Nice","France",43.7102,7.262],["Nantes","France",47.2184,-1.5536],["Strasbourg","France",48.5734,7.7521],["Montpellier","France",43.6108,3.8767],["Bordeaux","France",44.8378,-0.5792],["Lille","France",50.6292,3.0573],["Rennes","France",48.1173,-1.6778],["Reims","France",49.2583,4.0317],["Saint-Étienne","France",45.4397,4.3872],["Le Havre","France",49.4944,0.1079],["Toulon","France",43.1242,5.928],["Grenoble","France",45.1885,5.7245],["Dijon","France",47.322,5.0415],["Angers","France",47.4784,-0.5632],["Nîmes","France",43.8367,4.3601],["Clermont-Ferrand","France",45.7772,3.087],["Le Mans","France",48.0061,0.1996],["Aix-en-Provence","France",43.5297,5.4474],["Brest","France",48.3904,-4.4861],["Tours","France",47.3941,0.6848],["Amiens","France",49.8941,2.2958],["Limoges","France",45.8336,1.2611],["Perpignan","France",42.6887,2.8948],["Metz","France",49.1193,6.1757],["Besançon","France",47.2378,6.0241],["Orléans","France",47.9029,1.9093],["Rouen","France",49.4432,1.0999],["Mulhouse","France",47.7508,7.3359],["Caen","France",49.1829,-0.3707],["Nancy","France",48.6921,6.1844],["Argenteuil","France",48.9472,2.2467],["Saint-Denis","France",48.9362,2.3574],["Roubaix","France",50.6942,3.1746],["Avignon","France",43.9493,4.8055],["Poitiers","France",46.5802,0.3404],["Pau","France",43.2951,-0.3708],
-["Bruxelles","Belgique",50.8503,4.3517],["Liège","Belgique",50.6326,5.5797],["Anvers","Belgique",51.2194,4.4025],["Genève","Suisse",46.2044,6.1432],["Lausanne","Suisse",46.5197,6.6323],["Zurich","Suisse",47.3769,8.5417],["Luxembourg","Luxembourg",49.6116,6.1319],["Londres","Royaume-Uni",51.5074,-0.1278],["Madrid","Espagne",40.4168,-3.7038],["Barcelone","Espagne",41.3874,2.1686],["Rome","Italie",41.9028,12.4964],["Berlin","Allemagne",52.52,13.405],["Amsterdam","Pays-Bas",52.3676,4.9041],["Istanbul","Turquie",41.0082,28.9784],
-["Casablanca","Maroc",33.5731,-7.5898],["Rabat","Maroc",34.0209,-6.8416],["Marrakech","Maroc",31.6295,-7.9811],["Fès","Maroc",34.0181,-5.0078],["Tanger","Maroc",35.7595,-5.834],["Oujda","Maroc",34.6814,-1.9086],["Agadir","Maroc",30.4278,-9.5981],["Alger","Algérie",36.7538,3.0588],["Oran","Algérie",35.6971,-0.6308],["Constantine","Algérie",36.365,6.6147],["Annaba","Algérie",36.9,7.7667],["Sétif","Algérie",36.19,5.41],["Béjaïa","Algérie",36.7509,5.0567],["Tlemcen","Algérie",34.8828,-1.3167],["Tunis","Tunisie",36.8065,10.1815],["Sfax","Tunisie",34.7406,10.7603],["Sousse","Tunisie",35.8256,10.6084],["Le Caire","Égypte",30.0444,31.2357],["Dakar","Sénégal",14.7167,-17.4677],["Bamako","Mali",12.6392,-8.0029],["Abidjan","Côte d'Ivoire",5.36,-4.0083],["Nouakchott","Mauritanie",18.0735,-15.9582],["Niamey","Niger",13.5116,2.1254],["Conakry","Guinée",9.6412,-13.5784],["Ndjamena","Tchad",12.1348,15.0557],["Comores (Moroni)","Comores",-11.7172,43.2473],
-["Médine","Arabie saoudite",24.4672,39.6111],["Riyad","Arabie saoudite",24.7136,46.6753],["Dubaï","Émirats arabes unis",25.2048,55.2708],["Doha","Qatar",25.2854,51.531],["Amman","Jordanie",31.9454,35.9284],["Jérusalem","Palestine",31.7683,35.2137],["Beyrouth","Liban",33.8938,35.5018],["Bagdad","Irak",33.3152,44.3661],["Téhéran","Iran",35.6892,51.389],["Karachi","Pakistan",24.8607,67.0011],["Kuala Lumpur","Malaisie",3.139,101.6869],["Jakarta","Indonésie",-6.2088,106.8456],
-["Montréal","Canada",45.5017,-73.5673],["Québec","Canada",46.8139,-71.208],["New York","États-Unis",40.7128,-74.006],["La Réunion (Saint-Denis)","France",-20.8821,55.4507],["Mayotte (Mamoudzou)","France",-12.7806,45.2279],["Guyane (Cayenne)","France",4.9224,-52.3135],["Martinique (Fort-de-France)","France",14.6161,-61.0588],["Guadeloupe (Pointe-à-Pitre)","France",16.2411,-61.5331]
-];
+// Qibla : coordonnées de la Kaaba et villes proposées. Chaque ville : [nom, pays/région, latitude, longitude]
 const KAABA=[21.4225,39.8262];
+const CITIES=[
+["Paris","France",48.8566,2.3522],["Marseille","France",43.2965,5.3698],["Lyon","France",45.7640,4.8357],["Toulouse","France",43.6047,1.4442],
+["Nice","France",43.7102,7.2620],["Nantes","France",47.2184,-1.5536],["Strasbourg","France",48.5734,7.7521],["Montpellier","France",43.6108,3.8767],
+["Bordeaux","France",44.8378,-0.5792],["Lille","France",50.6292,3.0573],["Rennes","France",48.1173,-1.6778],["Reims","France",49.2583,4.0317],
+["Le Havre","France",49.4944,0.1079],["Saint-Étienne","France",45.4397,4.3872],["Toulon","France",43.1242,5.9280],["Grenoble","France",45.1885,5.7245],
+["Dijon","France",47.3220,5.0415],["Angers","France",47.4784,-0.5632],["Nîmes","France",43.8367,4.3601],["Clermont-Ferrand","France",45.7772,3.0870],
+["Tours","France",47.3941,0.6848],["Metz","France",49.1193,6.1757],["Orléans","France",47.9029,1.9093],["Rouen","France",49.4432,1.0993],
+["Perpignan","France",42.6887,2.8948],["Caen","France",49.1829,-0.3707],["Amiens","France",49.8941,2.2958],["Limoges","France",45.8336,1.2611],
+["Avignon","France",43.9493,4.8055],["Ajaccio","France (Corse)",41.9192,8.7386],["Fort-de-France","Martinique",14.6161,-61.0588],["Saint-Denis","La Réunion",-20.8789,55.4481],
+["Bruxelles","Belgique",50.8503,4.3517],["Anvers","Belgique",51.2194,4.4025],["Liège","Belgique",50.6326,5.5797],["Genève","Suisse",46.2044,6.1432],
+["Lausanne","Suisse",46.5197,6.6323],["Zurich","Suisse",47.3769,8.5417],["Luxembourg","Luxembourg",49.6116,6.1319],["Londres","Royaume-Uni",51.5074,-0.1278],
+["Birmingham","Royaume-Uni",52.4862,-1.8904],["Manchester","Royaume-Uni",53.4808,-2.2426],["Dublin","Irlande",53.3498,-6.2603],["Amsterdam","Pays-Bas",52.3676,4.9041],
+["Berlin","Allemagne",52.5200,13.4050],["Cologne","Allemagne",50.9375,6.9603],["Munich","Allemagne",48.1351,11.5820],["Francfort","Allemagne",50.1109,8.6821],
+["Madrid","Espagne",40.4168,-3.7038],["Barcelone","Espagne",41.3851,2.1734],["Séville","Espagne",37.3891,-5.9845],["Lisbonne","Portugal",38.7223,-9.1393],
+["Rome","Italie",41.9028,12.4964],["Milan","Italie",45.4642,9.1900],["Vienne","Autriche",48.2082,16.3738],["Stockholm","Suède",59.3293,18.0686],
+["Copenhague","Danemark",55.6761,12.5683],["Oslo","Norvège",59.9139,10.7522],["Istanbul","Turquie",41.0082,28.9784],["Ankara","Turquie",39.9334,32.8597],
+["Moscou","Russie",55.7558,37.6173],["Alger","Algérie",36.7538,3.0588],["Oran","Algérie",35.6971,-0.6308],["Constantine","Algérie",36.3650,6.6147],
+["Tunis","Tunisie",36.8065,10.1815],["Sfax","Tunisie",34.7406,10.7603],["Rabat","Maroc",34.0209,-6.8416],["Casablanca","Maroc",33.5731,-7.5898],
+["Marrakech","Maroc",31.6295,-7.9811],["Fès","Maroc",34.0181,-5.0078],["Tanger","Maroc",35.7595,-5.8340],["Tripoli","Libye",32.8872,13.1913],
+["Le Caire","Égypte",30.0444,31.2357],["Alexandrie","Égypte",31.2001,29.9187],["Khartoum","Soudan",15.5007,32.5599],["Nouakchott","Mauritanie",18.0735,-15.9582],
+["Dakar","Sénégal",14.7167,-17.4677],["Bamako","Mali",12.6392,-8.0029],["Abidjan","Côte d'Ivoire",5.3600,-4.0083],["Conakry","Guinée",9.6412,-13.5784],
+["Niamey","Niger",13.5116,2.1254],["Lagos","Nigeria",6.5244,3.3792],["Djibouti","Djibouti",11.5721,43.1456],["Nairobi","Kenya",-1.2921,36.8219],
+["Johannesburg","Afrique du Sud",-26.2041,28.0473],["Moroni","Comores",-11.7022,43.2551],["Mamoudzou","Mayotte",-12.7806,45.2279],["La Mecque","Arabie saoudite",21.3891,39.8579],
+["Médine","Arabie saoudite",24.4686,39.6142],["Riyad","Arabie saoudite",24.7136,46.6753],["Djeddah","Arabie saoudite",21.4858,39.1925],["Dubaï","Émirats arabes unis",25.2048,55.2708],
+["Abou Dabi","Émirats arabes unis",24.4539,54.3773],["Doha","Qatar",25.2854,51.5310],["Koweït","Koweït",29.3759,47.9774],["Mascate","Oman",23.5880,58.3829],
+["Sanaa","Yémen",15.3694,44.1910],["Amman","Jordanie",31.9454,35.9284],["Jérusalem","Palestine",31.7683,35.2137],["Beyrouth","Liban",33.8938,35.5018],
+["Damas","Syrie",33.5138,36.2765],["Bagdad","Irak",33.3152,44.3661],["Téhéran","Iran",35.6892,51.3890],["Kaboul","Afghanistan",34.5553,69.2075],
+["Islamabad","Pakistan",33.6844,73.0479],["Karachi","Pakistan",24.8607,67.0011],["New Delhi","Inde",28.6139,77.2090],["Dacca","Bangladesh",23.8103,90.4125],
+["Kuala Lumpur","Malaisie",3.1390,101.6869],["Jakarta","Indonésie",-6.2088,106.8456],["Singapour","Singapour",1.3521,103.8198],["Pékin","Chine",39.9042,116.4074],
+["Tokyo","Japon",35.6762,139.6503],["Sydney","Australie",-33.8688,151.2093],["New York","États-Unis",40.7128,-74.0060],["Los Angeles","États-Unis",34.0522,-118.2437],
+["Montréal","Canada",45.5017,-73.5673],["Toronto","Canada",43.6532,-79.3832],["Mexico","Mexique",19.4326,-99.1332],["São Paulo","Brésil",-23.5505,-46.6333],
+["Buenos Aires","Argentine",-34.6037,-58.3816]
+];
+
+// ---------------------------------------------------------------------------
+// Rappels de l'heure et quiz du jour calculés dans l'appli (sans Claude).
+// Les 62 rappels : 20 invocations puis les 42 hadiths d'an-Nawawi. Même formule qu'avant :
+//   i = (jour de l'année × 11 + heure à Paris) mod 62
+// Quiz : 2 par jour, 6 questions chacun, tirées de la banque QUIZ (corrections incluses).
+// ---------------------------------------------------------------------------
+function firstSentences(s,max){
+  s=String(s||"").trim();if(s.length<=max)return s;
+  const parts=s.split(/(?<=[.!?])\s+/);let out="";
+  for(const p of parts){if((out+" "+p).trim().length>max)break;out=(out+" "+p).trim()}
+  return out||parts[0];
+}
+function rappelFromIndex(i){
+  i=((i%62)+62)%62;
+  if(i<DUAS.length){const d=DUAS[i];return {titre:d.t,ar:d.ar,fr:d.fr,cl:"À savoir",conseil:d.n||"",source:d.src}}
+  const h=HADITHS[(i-DUAS.length)%HADITHS.length];
+  return {titre:"Hadith "+h.n+" : "+h.t,ar:h.ta,fr:firstSentences(h.fr,260),cl:"Pour aujourd'hui",conseil:firstSentences(h.l,200),source:h.src};
+}
+// Heure de Paris d'un instant + créneaux de quiz du jour
+function parisSlot(date){
+  const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"});
+  const p={};for(const x of f.formatToParts(date))p[x.type]=x.value;
+  const y=+p.year,m=+p.month,d=+p.day,HH=+p.hour;
+  const N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/86400000);
+  const K=d*7+m*3,H1=10+(K%11),H2=10+((K+4+(d%3))%11);
+  return {y,m,d,HH,N,i:(N*11+HH)%62,h1:H1,h2:H2,q:HH===H1||HH===H2};
+}
+function seededRand(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+// 6 questions pour le quiz commencé à l'instant `at` (ISO) : le 1er quiz du jour prend les 6 premières
+// questions du tirage du jour, le 2e les 6 suivantes (donc jamais les mêmes).
+function quizOfDay(at){
+  const s=parisSlot(new Date(at));
+  const rnd=seededRand(s.y*10000+s.m*100+s.d);
+  const idx=QUIZ.map((_,k)=>k);
+  for(let k=idx.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}
+  const second=s.HH===Math.max(s.h1,s.h2);
+  return idx.slice(second?6:0,second?12:6).map(k=>{const q=QUIZ[k];return {c:q.c,q:q.q,o:q.o.slice(),a:q.a,e:q.e}});
+}
 
 // Explications détaillées des sourates. Sources : Tafsir d'Ibn Kathir, Tafsir as-Sa'di, Tafsir at-Tabari ; causes de révélation authentiques citées avec leur source.
 const SD={};
@@ -1191,7 +1266,7 @@ parts:[
 ["22-29","Votre compagnon n'est pas fou","« Votre compagnon (Muhammad ﷺ) n'est pas fou. » Il a bien vu Jibril à l'horizon clair, et il ne garde pas pour lui l'invisible qui lui est révélé. Le Coran n'est pas la parole d'un démon banni. « Où allez-vous donc ? Ce n'est qu'un rappel pour l'univers, pour celui d'entre vous qui veut suivre le droit chemin. » Mais « vous ne pouvez vouloir que si Allah, Seigneur des mondes, le veut » : l'homme a une volonté, mais elle reste soumise à celle d'Allah."]],
 les:["La fin du monde bouleversera tout ce qui paraît stable aujourd'hui.","L'islam a aboli l'infanticide des filles et rendu justice aux plus faibles.","Le Coran est une révélation transmise fidèlement par Jibril, et non une invention.","L'homme est libre de choisir, mais il doit demander à Allah de vouloir pour lui le bien."]};
 
-SD[82]={ctx:"Sourate mecquoise, citée dans le même hadith que la précédente (Tirmidhi 3333) parmi les sourates qui montrent le Jour de la résurrection comme si on le voyait.",
+SD[82]={ctx:"Sourate mecquoise, citée dans le même hadith que la précédente (Tirmidhi 3333) parmi les sourates qui montrent le Jour de la résurrection comme si on le voyait. Le Prophète ﷺ reprocha à Mou'adh d'avoir allongé la prière et lui conseilla notamment cette sourate (Nasa'i 997).",
 parts:[
 ["1-5","Quand le ciel se rompra","Quand le ciel se rompra, que les étoiles se disperseront, que les mers seront déchaînées et que les tombes seront bouleversées, chaque âme saura ce qu'elle a avancé (ses actes) et ce qu'elle a laissé derrière elle (ses habitudes, ses enfants, les effets de ses actes)."],
 ["6-8","Qu'est-ce qui t'a trompé ?","« Ô homme ! Qu'est-ce qui t'a trompé au sujet de ton Seigneur, le Généreux, qui t'a créé, puis façonné et harmonisé, et t'a donné la forme qu'Il a voulue ? » Les savants remarquent qu'Allah mentionne ici Son nom « le Généreux » : Sa générosité devrait pousser l'homme à la gratitude, et non à la négligence."],
@@ -1319,7 +1394,7 @@ parts:[
 ["4-5","Paix jusqu'à l'aube","Les anges et l'Esprit (Jibril) descendent en grand nombre, avec la permission de leur Seigneur, pour chaque affaire. « Elle est paix jusqu'à l'apparition de l'aube. »\nLe Prophète ﷺ a dit de la chercher dans les nuits impaires des dix dernières nuits du Ramadan (Bukhari 2017). Il a enseigné à 'Aïcha de dire cette nuit-là : « Allahoumma innaka 'afouwwoun touhibbou al-'afwa fa'fou 'anni » (Ô Allah, Tu es Celui qui efface les fautes, Tu aimes effacer, efface donc mes fautes) (Tirmidhi 3513)."]],
 les:["Le Coran a commencé à descendre pendant le Ramadan, lors de Laylat al-Qadr.","Une seule nuit d'adoration peut valoir plus qu'une vie entière.","Il faut chercher cette nuit dans les nuits impaires des dix dernières nuits du Ramadan.","Qui la veille avec foi et espoir voit ses péchés passés pardonnés (Bukhari 1901)."]};
 
-SD[98]={ctx:"Sourate médinoise. Le Prophète ﷺ dit à Oubayy ibn Ka'b : « Allah m'a ordonné de te réciter la sourate Lam yakouni lladhina kafarou (al-Bayyina). » Oubayy demanda : « Il m'a nommé ? » « Oui. » Et Oubayy pleura (Bukhari 4959).",
+SD[98]={ctx:"Sourate médinoise. Le Prophète ﷺ dit à Oubayy ibn Ka'b : « Allah m'a ordonné de te réciter ‹ Lam yakouni lladhina kafarou › (al-Bayyina). » Oubayy demanda : « Il m'a nommé ? » « Oui. » Et Oubayy pleura (Bukhari 4959).",
 parts:[
 ["1-3","L'attente d'une preuve","Les mécréants parmi les gens du Livre et les polythéistes ne devaient pas cesser leur égarement avant que leur vienne la preuve claire : un messager venant d'Allah, récitant des feuilles purifiées contenant des écrits droits."],
 ["4-5","La division après la preuve","Ceux qui avaient reçu le Livre ne se sont divisés qu'après que la preuve leur est venue. Pourtant, il ne leur était ordonné que d'adorer Allah en Lui vouant un culte sincère, en monothéistes purs, d'accomplir la prière et de donner la zakat. « Voilà la religion droite. » Ce verset résume l'essentiel de la religion de tous les prophètes."],
@@ -2598,7 +2673,7 @@ PD.isa=[
 "L'épouse de 'Imran, enceinte, voua l'enfant qu'elle portait au service d'Allah. Elle mit au monde une fille et la nomma Maryam, en demandant à Allah de la protéger, elle et sa descendance, de Satan. Le Prophète ﷺ a dit que tout nouveau-né est touché par Satan à sa naissance, sauf Maryam et son fils (Bukhari 3431). Maryam grandit au Temple sous la garde de Zakariyya."]},
 {h:"L'annonce à Maryam",v:"19:16-21 · 3:42-47",p:[
 "Les anges dirent : « Ô Maryam, Allah t'a choisie, purifiée et élue au-dessus des femmes des mondes. » Un jour, retirée à l'écart, elle vit Jibril sous la forme d'un homme parfait. Effrayée : « Je cherche refuge auprès du Tout Miséricordieux contre toi, si tu crains Allah. » « Je suis l'envoyé de ton Seigneur, pour te donner un garçon pur. » « Comment aurais-je un garçon alors qu'aucun homme ne m'a touchée ? » « C'est facile pour Moi. »",
-"« L'exemple de 'Issa auprès d'Allah est comme celui d'Adam : Il l'a créé de terre, puis lui a dit « Sois », et il fut » (3:59)."]},
+"« L'exemple de 'Issa auprès d'Allah est comme celui d'Adam : Il l'a créé de terre, puis lui a dit ‹ Sois ›, et il fut » (3:59)."]},
 {h:"La naissance sous le palmier",v:"19:22-26",p:[
 "Maryam se retira dans un lieu éloigné. Les douleurs l'amenèrent au tronc d'un palmier : « Hélas, si seulement j'étais morte avant cela et complètement oubliée ! » Une voix l'appela d'en dessous : « Ne t'attriste pas : ton Seigneur a placé un ruisseau à tes pieds. Secoue vers toi le tronc du palmier, il fera tomber sur toi des dattes fraîches et mûres. Mange, bois et réjouis-toi. Si tu vois quelqu'un, dis : j'ai voué un jeûne de silence au Tout Miséricordieux. »"]},
 {h:"Le bébé qui parle",v:"19:27-34",p:[
@@ -2652,11 +2727,12 @@ const arHTML=s=>esc(s).replace(/ ?۞ ?/g,' <span class="sep">۞</span> ');
 
 /* ---------- État (stocké dans ce navigateur) ---------- */
 const KEY="sabil-ilm-v1";
-let S={qibla:null,quizDone:{},sound:true,learned:[],fav:[],read:{},quiz:{},ar:1.55,hideInstall:false,counts:{},kahf:{fridays:[],verse:0}};
+let S={qibla:null,quizDone:{},sound:true,learned:[],fav:[],read:{},quiz:{},ar:1.55,hideInstall:false,counts:{},kahf:{fridays:[],verse:0},push:{on:false}};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 if(!Array.isArray(S.learned))S.learned=[];
 if(!S.quizDone||typeof S.quizDone!=="object")S.quizDone={};
 if(!S.kahf||!Array.isArray(S.kahf.fridays))S.kahf={fridays:[],verse:0};
+if(!S.push||typeof S.push!=="object")S.push={on:false};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const applyAr=()=>document.documentElement.style.setProperty("--ar-size",S.ar+"rem");
 applyAr();
@@ -2724,7 +2800,7 @@ function rappelHTML(){
     ${r.titre?`<h2>${esc(r.titre)}</h2>`:""}
     ${r.ar?`<p class="ar" lang="ar">${esc(r.ar)}</p>`:""}
     ${r.fr?`<p class="fr">${esc(r.fr)}</p>`:""}
-    ${r.conseil?`<p><b>Pour aujourd'hui :</b> ${esc(r.conseil)}</p>`:""}
+    ${r.conseil?`<p><b>${esc(r.cl||"Pour aujourd'hui")} :</b> ${esc(r.conseil)}</p>`:""}
     ${r.source?`<div><span class="chip ref">${esc(r.source)}</span></div>`:""}
     ${quiz?`<div><button class="btn primary" id="rquiz">Faire le quiz du jour (${r.quiz.length} questions) ${IC.chev}</button></div>`:""}
   </section>`;
@@ -2739,9 +2815,101 @@ function rappelRefresh(){
     else if(html)w.insertAdjacentHTML("afterbegin",html);
   }
 }
+/* ---------- Mode autonome (hors Claude) : rappel et quiz calculés ici + notifications push ---------- */
+const PUSHC=window.PUSH_CONFIG||{};
+const LOCAL_MODE=!(window.claude&&window.claude.use);
+function localRefresh(){
+  const now=Date.now(),base=Math.floor(now/3600000)*3600000;
+  let r=null,q=null;
+  for(let k=0;k<3;k++){
+    const at=base-k*3600000+7*60000;if(at>now)continue;
+    const s=parisSlot(new Date(at));if(s.HH<10||s.HH>20)continue;
+    const iso=new Date(at).toISOString();
+    if(!r&&now-at<RAPPEL_MS)r=Object.assign(rappelFromIndex(s.i),{at:iso});
+    if(!q&&s.q&&now-at<QUIZJ_MS)q={at:iso,quiz:quizOfDay(iso)};
+  }
+  if(!rappelActif())RAPPEL=r;
+  if(!quizJActif())QUIZJ=q;
+  rappelRefresh();
+}
+function applyPush(d){
+  if(!d||d.t==="test")return;
+  const i=+d.i;if(!(i>=0&&i<62))return;
+  const ms=Date.parse(d.at)||Date.now();
+  RAPPEL=Object.assign(rappelFromIndex(i),{at:new Date(ms).toISOString()});
+  if(+d.q){let b=Math.floor(ms/3600000)*3600000+7*60000;if(b>ms+60000)b-=3600000;const iso=new Date(b).toISOString();QUIZJ={at:iso,quiz:quizOfDay(iso)}}
+  if((location.hash||"#accueil")!=="#accueil")go("accueil");else route();
+}
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isStandalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+function pushState(){
+  if(!LOCAL_MODE||!PUSHC.url||!PUSHC.vapid)return "off-config";
+  if(isIOS&&!isStandalone())return "install";
+  if(!("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window))return "unsupported";
+  if(Notification.permission==="denied")return "denied";
+  return S.push&&S.push.on&&Notification.permission==="granted"?"on":"off";
+}
+const vapidBytes=b=>{const s=atob((b+"=".repeat((4-b.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+const pushPost=(path,body)=>fetch(PUSHC.url.replace(/\/$/,"")+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+async function pushEnable(){
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){toast("Notifications refusées");return route()}
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:vapidBytes(PUSHC.vapid)});
+    const r=await pushPost("/subscribe",{subscription:sub.toJSON()});
+    if(!r.ok)throw new Error("serveur "+r.status);
+    S.push={on:true};save();toast("Notifications activées");route();
+    setTimeout(()=>pushPost("/test",{endpoint:sub.endpoint}).catch(()=>{}),800);
+  }catch(e){toast("Impossible d'activer : "+((e&&e.message)||e));route()}
+}
+async function pushDisable(){
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+    if(sub){await pushPost("/unsubscribe",{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(e){}
+  S.push={on:false};save();toast("Notifications désactivées");route();
+}
+async function pushTest(){
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+    if(!sub)return toast("Aucun abonnement");
+    const r=await pushPost("/test",{endpoint:sub.endpoint});
+    toast(r.status===429?"Attends une minute avant de retester":r.ok?"Test envoyé, regarde ton écran":"Échec du test");
+  }catch(e){toast("Échec du test")}
+}
+async function pushVerify(){
+  try{
+    if(pushState()==="off-config"||!("PushManager" in window))return;
+    const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+    if(S.push.on&&(!sub||Notification.permission!=="granted")){S.push={on:false};save();return route()}
+    if(sub&&S.push.on)pushPost("/subscribe",{subscription:sub.toJSON()}).catch(()=>{});   // garde l'abonnement à jour
+  }catch(e){}
+}
+function notifBody(st){
+  if(st==="on")return `<div><h3>🔔 Notifications actives</h3><p class="small muted">Un rappel chaque heure de 10h à 20h et 2 quiz par jour.</p></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="push-test">Envoyer un test</button><button class="btn" id="push-off">Désactiver</button></div>`;
+  if(st==="install")return `<span class="eyebrow">Notifications</span><p class="small">Pour recevoir les rappels, ajoute d'abord l'appli à l'écran d'accueil : bouton Partager ⬆︎ → « Sur l'écran d'accueil ». Ouvre-la ensuite depuis son icône : le bouton d'activation apparaîtra ici.</p>`;
+  if(st==="denied")return `<span class="eyebrow">Notifications</span><p class="small">Elles sont bloquées. Va dans Réglages → Notifications → Islam (ou Réglages de Safari), puis autorise-les.</p>`;
+  if(st==="unsupported")return `<span class="eyebrow">Notifications</span><p class="small">Ce navigateur ne gère pas les notifications. Sur iPhone, il faut iOS 16.4 ou plus et l'appli ajoutée à l'écran d'accueil.</p>`;
+  return `<span class="eyebrow">Notifications</span><h3>Reçois tes rappels, même appli fermée</h3><p class="small">Un rappel chaque heure de 10h à 20h et 2 quiz par jour, avec le logo de l'appli.</p><div><button class="btn primary" id="push-on">Activer les notifications</button></div>`;
+}
+const notifHome=()=>{const st=pushState();return st==="off-config"||st==="on"||st==="unsupported"?"":`<section class="install" style="background:var(--teal-soft);border-color:var(--teal)">${notifBody(st)}</section>`};
+const notifSettings=()=>{const st=pushState();return st==="off-config"?"":`<section class="panel">${notifBody(st)}</section>`};
+function pushInit(){
+  try{
+    if(!LOCAL_MODE)return;
+    const qs=new URLSearchParams(location.search);
+    if(qs.has("at")&&qs.has("i")){applyPush({t:"r",i:qs.get("i"),q:qs.get("q"),at:qs.get("at")});history.replaceState(null,"",location.pathname+"#accueil")}
+    if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+      navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.type==="push-open")applyPush(e.data.d)});
+      navigator.serviceWorker.register("sw.js").then(()=>pushVerify()).catch(()=>{});
+    }
+  }catch(e){}
+}
+setTimeout(pushInit,0);
+
 (async()=>{
   try{
-    if(!window.claude||!window.claude.use)return;
+    if(!window.claude||!window.claude.use){localRefresh();clearInterval(rappelTimer);rappelTimer=setInterval(localRefresh,20000);return}
     const db=await window.claude.use("db");if(!db)return;
     db.doc("rappels/actuel").onSnapshot(s=>{RAPPEL=s.exists?s.data():null;rappelRefresh()},()=>{});
     db.doc("rappels/quiz").onSnapshot(s=>{QUIZJ=s.exists?s.data():null;rappelRefresh()},()=>{});
@@ -2830,6 +2998,7 @@ function renderHome(){
     <div class="row"><span class="chip ref">${esc(d.src)}</span><span class="chip ok">${esc(d.g.split(" (")[0])}</span></div>
     <div><button class="btn primary" data-go="hadith-${d.n}">Lire et comprendre ${IC.chev}</button></div>
   </section>
+  ${notifHome()}
   ${install}
   <section style="display:flex;flex-direction:column;gap:10px">
     <div class="row" style="justify-content:space-between"><h2>Ton parcours</h2><span class="muted small" style="font-variant-numeric:tabular-nums">${done} / ${total} leçons lues</span></div>
@@ -2895,6 +3064,7 @@ function renderLearn(){
     <div class="row"><div class="seg" role="group" aria-label="Taille du texte arabe">${sizes.map(([l,v],i)=>`<button data-ar="${v}" aria-pressed="${S.ar===v}" style="font-size:${.85+i*.2}rem;${S.ar===v?"background:var(--lapis-soft);color:var(--lapis);font-weight:700":""}">${l}</button>`).join("")}</div>
     <span class="ar" lang="ar" style="flex:1">بِسْمِ اللَّهِ</span></div>
   </section>
+  ${notifSettings()}
   <section class="panel">
     <div class="row" style="justify-content:space-between"><div><h3>Sons</h3><p class="small muted">Un petit son quand tu touches un bouton. En mode silencieux, l'iPhone n'en joue aucun.</p></div>
     <button class="btn${S.sound!==false?" primary":""}" id="snd" aria-pressed="${S.sound!==false}">${S.sound!==false?"Activés":"Coupés"}</button></div>
@@ -3415,6 +3585,9 @@ document.addEventListener("click",e=>{
   if(t.dataset.scroll){const el=document.getElementById(t.dataset.scroll);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
   if(t.dataset.sf){surahFilter=t.dataset.sf;document.querySelectorAll("[data-sf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sf===surahFilter));$("#slist").innerHTML=surahListHTML();return}
   if(t.dataset.learn){const n=+t.dataset.learn;S.learned=S.learned.includes(n)?S.learned.filter(x=>x!==n):[...S.learned,n];save();toast(S.learned.includes(n)?"Macha Allah, sourate apprise":"Retirée des sourates apprises");return route()}
+  if(t.id==="push-on"){pushEnable();return}
+  if(t.id==="push-off"){pushDisable();return}
+  if(t.id==="push-test"){pushTest();return}
   if(t.id==="snd"){S.sound=S.sound===false;save();if(S.sound)sfx("ok");return route()}
   if(t.id==="rquiz"){const r=quizJActif();if(!r)return route();quizJAt=r.at;
     quizCat="Quiz du jour";Q={qs:r.quiz.filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length>1&&q.a>=0&&q.a<q.o.length).map(q=>({c:q.c||"Quiz du jour",q:q.q,o:q.o,a:q.a,e:q.e||"",order:shuffle(q.o.map((_,i)=>i))})),i:0,score:0,ans:null,wrong:[]};
@@ -3445,3 +3618,5 @@ route();
   h.addEventListener("pointerdown",close);setTimeout(close,2600);})();
 })();
 </script>
+
+</body></html>
