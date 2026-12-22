@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
 
 // ---------- Notifications push ----------
 async function textFor(d) {
-  if (d.t === "test") return { title: "Notifications activées ✓", body: "Tu recevras un rappel chaque heure de 10h à 20h et 2 quiz par jour." };
+  if (d.t === "test") return { title: "Notifications activées ✓", body: "Tu recevras un rappel toutes les 3 h (10h, 13h, 16h, 19h) et 1 quiz par jour." };
   let r = null;
   try { const res = (await caches.match("rappels.json")) || (await fetch("rappels.json")); r = (await res.json())[d.i]; } catch (_) {}
   const titre = r ? r.t : "Rappel de l'heure", court = r ? r.b : "Touche pour lire le rappel.";
