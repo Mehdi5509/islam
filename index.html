@@ -1213,8 +1213,10 @@ function parisSlot(date){
   const p={};for(const x of f.formatToParts(date))p[x.type]=x.value;
   const y=+p.year,m=+p.month,d=+p.day,HH=+p.hour;
   const N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/86400000);
-  const K=d*7+m*3,H1=10+(K%11),H2=10+((K+4+(d%3))%11);
-  return {y,m,d,HH,N,i:(N*11+HH)%62,h1:H1,h2:H2,q:HH===H1||HH===H2};
+  // Rappel toutes les 3 h : 10h, 13h, 16h, 19h. Un seul quiz par jour, à l'un de ces horaires (variable selon le jour).
+  const ok=HH>=10&&HH<=19&&(HH-10)%3===0,s=(HH-10)/3;
+  const K=d*7+m*3,HQ=10+3*(K%4);
+  return {y,m,d,HH,N,ok,i:ok?(N*4+s)%62:0,hq:HQ,q:ok&&HH===HQ};
 }
 function seededRand(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 // 6 questions pour le quiz commencé à l'instant `at` (ISO) : le 1er quiz du jour prend les 6 premières
@@ -1224,8 +1226,7 @@ function quizOfDay(at){
   const rnd=seededRand(s.y*10000+s.m*100+s.d);
   const idx=QUIZ.map((_,k)=>k);
   for(let k=idx.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}
-  const second=s.HH===Math.max(s.h1,s.h2);
-  return idx.slice(second?6:0,second?12:6).map(k=>{const q=QUIZ[k];return {c:q.c,q:q.q,o:q.o.slice(),a:q.a,e:q.e}});
+  return idx.slice(0,6).map(k=>{const q=QUIZ[k];return {c:q.c,q:q.q,o:q.o.slice(),a:q.a,e:q.e}});
 }
 
 // Explications détaillées des sourates. Sources : Tafsir d'Ibn Kathir, Tafsir as-Sa'di, Tafsir at-Tabari ; causes de révélation authentiques citées avec leur source.
@@ -2823,7 +2824,7 @@ function localRefresh(){
   let r=null,q=null;
   for(let k=0;k<3;k++){
     const at=base-k*3600000+7*60000;if(at>now)continue;
-    const s=parisSlot(new Date(at));if(s.HH<10||s.HH>20)continue;
+    const s=parisSlot(new Date(at));if(!s.ok)continue;
     const iso=new Date(at).toISOString();
     if(!r&&now-at<RAPPEL_MS)r=Object.assign(rappelFromIndex(s.i),{at:iso});
     if(!q&&s.q&&now-at<QUIZJ_MS)q={at:iso,quiz:quizOfDay(iso)};
@@ -2885,12 +2886,12 @@ async function pushVerify(){
   }catch(e){}
 }
 function notifBody(st){
-  if(st==="on")return `<div><h3>🔔 Notifications actives</h3><p class="small muted">Un rappel chaque heure de 10h à 20h et 2 quiz par jour.</p></div>
+  if(st==="on")return `<div><h3>🔔 Notifications actives</h3><p class="small muted">Un rappel toutes les 3 h (10h, 13h, 16h, 19h) et 1 quiz par jour.</p></div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="push-test">Envoyer un test</button><button class="btn" id="push-off">Désactiver</button></div>`;
   if(st==="install")return `<span class="eyebrow">Notifications</span><p class="small">Pour recevoir les rappels, ajoute d'abord l'appli à l'écran d'accueil : bouton Partager ⬆︎ → « Sur l'écran d'accueil ». Ouvre-la ensuite depuis son icône : le bouton d'activation apparaîtra ici.</p>`;
   if(st==="denied")return `<span class="eyebrow">Notifications</span><p class="small">Elles sont bloquées. Va dans Réglages → Notifications → Islam (ou Réglages de Safari), puis autorise-les.</p>`;
   if(st==="unsupported")return `<span class="eyebrow">Notifications</span><p class="small">Ce navigateur ne gère pas les notifications. Sur iPhone, il faut iOS 16.4 ou plus et l'appli ajoutée à l'écran d'accueil.</p>`;
-  return `<span class="eyebrow">Notifications</span><h3>Reçois tes rappels, même appli fermée</h3><p class="small">Un rappel chaque heure de 10h à 20h et 2 quiz par jour, avec le logo de l'appli.</p><div><button class="btn primary" id="push-on">Activer les notifications</button></div>`;
+  return `<span class="eyebrow">Notifications</span><h3>Reçois tes rappels, même appli fermée</h3><p class="small">Un rappel toutes les 3 h (10h, 13h, 16h, 19h) et 1 quiz par jour, avec le logo de l'appli.</p><div><button class="btn primary" id="push-on">Activer les notifications</button></div>`;
 }
 const notifHome=()=>{const st=pushState();return st==="off-config"||st==="on"||st==="unsupported"?"":`<section class="install" style="background:var(--teal-soft);border-color:var(--teal)">${notifBody(st)}</section>`};
 const notifSettings=()=>{const st=pushState();return st==="off-config"?"":`<section class="panel">${notifBody(st)}</section>`};
